@@ -1,6 +1,6 @@
 # JustHelper
 
-Модульный Telegram-бот на Node.js: CyberTools, Minecraft Control, AI Assistant и Server Monitor.
+Telegram-бот на Node.js в одном файле: CyberTools, Minecraft Control, AI Assistant и Server Monitor.
 
 ## Требования
 - Node.js 20+
@@ -11,6 +11,7 @@
 npm install
 cp .env.example .env
 ```
+
 Заполни `BOT_TOKEN` и `ADMIN_IDS` в `.env`, затем запусти:
 ```bash
 npm start
@@ -39,4 +40,4 @@ npm start
 - Запускай процесс от отдельного непривилегированного пользователя.
 
 ## Структура
-`src/index.js` — Telegram handlers; `src/services.js` — API и интеграции; `src/monitor.js` — мониторинг; `src/security.js` — проверки доступа.
+Вся логика бота находится в корневом файле `index.js`. Настройки хранятся в `.env`.
