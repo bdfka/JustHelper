@@ -20,7 +20,7 @@ export async function checkWebsite(input) {
 }
 
 export async function dnsLookup(input) {
-  const host = input.trim().replace(/^https?:\\/\\//, '').split('/')[0];
+  const host = input.trim().replace(/^https?:\/\//, '').split('/')[0];
   if (!host || host.length > 253 || !/^[a-zA-Z0-9.-]+$/.test(host)) throw new Error('Некорректный домен.');
   const results = await Promise.allSettled([
     dns.resolve4(host), dns.resolve6(host), dns.resolveMx(host), dns.resolveNs(host)
@@ -33,6 +33,7 @@ export async function dnsLookup(input) {
 }
 
 export async function tcpCheck(host, port) {
+  if (!/^[a-zA-Z0-9.-]+$/.test(host) || host.length > 253) throw new Error('Некорректный хост.');
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Порт должен быть от 1 до 65535.');
   return new Promise(resolve => {
     const socket = new net.Socket();
