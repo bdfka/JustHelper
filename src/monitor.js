@@ -14,8 +14,8 @@ export function startMonitor(bot) {
       lastState.set(url, result.ok);
       if (previous !== undefined && previous !== result.ok) {
         const message = result.ok
-          ? '🟢 Сервис снова доступен: ' + url + '\\nHTTP ' + result.status + ', ' + result.ms + ' мс'
-          : '🔴 Сервис недоступен: ' + url + '\\n' + (result.error || 'HTTP ' + result.status);
+          ? '🟢 Сервис снова доступен: ' + url + '\nHTTP ' + result.status + ', ' + result.ms + ' мс'
+          : '🔴 Сервис недоступен: ' + url + '\n' + (result.error || 'HTTP ' + result.status);
         for (const id of config.admins) {
           try { await bot.api.sendMessage(id, message); } catch (e) { console.error('Не удалось отправить alert:', e.message); }
         }
