@@ -7,7 +7,7 @@ export const config = {
   admins: list(process.env.ADMIN_IDS).map(Number).filter(Number.isSafeInteger),
   ai: {
     key: process.env.OPENAI_API_KEY,
-    baseUrl: (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\\/$/, ''),
+    baseUrl: (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, ''),
     model: process.env.OPENAI_MODEL || 'gpt-4o-mini'
   },
   minecraft: { host: process.env.MC_HOST || '127.0.0.1', port: Number(process.env.MC_PORT || 25565) },
